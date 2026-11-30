@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from .......models.error import Error
     from .......models.google.protobuf.empty import Empty
     from .......models.posts.v1.get_post_response import GetPostResponse
+    from .upload.upload_request_builder import UploadRequestBuilder
 
 class WithPost_ItemRequestBuilder(BaseRequestBuilder):
     """
@@ -102,6 +103,15 @@ class WithPost_ItemRequestBuilder(BaseRequestBuilder):
         if raw_url is None:
             raise TypeError("raw_url cannot be null.")
         return WithPost_ItemRequestBuilder(self.request_adapter, raw_url)
+    
+    @property
+    def upload(self) -> UploadRequestBuilder:
+        """
+        The upload property
+        """
+        from .upload.upload_request_builder import UploadRequestBuilder
+
+        return UploadRequestBuilder(self.request_adapter, self.path_parameters)
     
     @dataclass
     class WithPost_ItemRequestBuilderDeleteQueryParameters():

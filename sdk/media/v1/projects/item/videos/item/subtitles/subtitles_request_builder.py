@@ -16,8 +16,10 @@ from warnings import warn
 if TYPE_CHECKING:
     from ........models.error import Error
     from ........models.google.protobuf.empty import Empty
+    from .generate.generate_request_builder import GenerateRequestBuilder
     from .item.with_subtitle_item_request_builder import WithSubtitle_ItemRequestBuilder
     from .language.language_request_builder import LanguageRequestBuilder
+    from .translate.translate_request_builder import TranslateRequestBuilder
     from .upload.upload_request_builder import UploadRequestBuilder
 
 class SubtitlesRequestBuilder(BaseRequestBuilder):
@@ -89,6 +91,15 @@ class SubtitlesRequestBuilder(BaseRequestBuilder):
         return SubtitlesRequestBuilder(self.request_adapter, raw_url)
     
     @property
+    def generate(self) -> GenerateRequestBuilder:
+        """
+        The generate property
+        """
+        from .generate.generate_request_builder import GenerateRequestBuilder
+
+        return GenerateRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
     def language(self) -> LanguageRequestBuilder:
         """
         The language property
@@ -96,6 +107,15 @@ class SubtitlesRequestBuilder(BaseRequestBuilder):
         from .language.language_request_builder import LanguageRequestBuilder
 
         return LanguageRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def translate(self) -> TranslateRequestBuilder:
+        """
+        The translate property
+        """
+        from .translate.translate_request_builder import TranslateRequestBuilder
+
+        return TranslateRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def upload(self) -> UploadRequestBuilder:

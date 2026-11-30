@@ -6,6 +6,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
     from ...google.protobuf.struct import Struct
+    from .plan_entitlements import PlanEntitlements
     from .plan_type import PlanType
 
 @dataclass
@@ -16,6 +17,8 @@ class GetPlanResponse(Parsable):
     currency: Optional[str] = None
     # The description property
     description: Optional[str] = None
+    # The entitlements property
+    entitlements: Optional[PlanEntitlements] = None
     # A JSON object whose property values may be any JSON value.
     features: Optional[Struct] = None
     # The id property
@@ -56,15 +59,18 @@ class GetPlanResponse(Parsable):
         Returns: dict[str, Callable[[ParseNode], None]]
         """
         from ...google.protobuf.struct import Struct
+        from .plan_entitlements import PlanEntitlements
         from .plan_type import PlanType
 
         from ...google.protobuf.struct import Struct
+        from .plan_entitlements import PlanEntitlements
         from .plan_type import PlanType
 
         fields: dict[str, Callable[[Any], None]] = {
             "active": lambda n : setattr(self, 'active', n.get_bool_value()),
             "currency": lambda n : setattr(self, 'currency', n.get_str_value()),
             "description": lambda n : setattr(self, 'description', n.get_str_value()),
+            "entitlements": lambda n : setattr(self, 'entitlements', n.get_object_value(PlanEntitlements)),
             "features": lambda n : setattr(self, 'features', n.get_object_value(Struct)),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "interval": lambda n : setattr(self, 'interval', n.get_str_value()),
@@ -90,6 +96,7 @@ class GetPlanResponse(Parsable):
         writer.write_bool_value("active", self.active)
         writer.write_str_value("currency", self.currency)
         writer.write_str_value("description", self.description)
+        writer.write_object_value("entitlements", self.entitlements)
         writer.write_object_value("features", self.features)
         writer.write_str_value("id", self.id)
         writer.write_str_value("interval", self.interval)

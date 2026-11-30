@@ -7,6 +7,9 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 @dataclass
 class VideoUpload(Parsable):
+    """
+    VideoUpload carries the upload URLs for a video and its poster. On renewal a URL is empty when that object has already been received.
+    """
     # A point in time in RFC 3339 format, with up to nanosecond precision. Output uses UTC (`Z`); input may use an offset from UTC.
     expires_at: Optional[datetime.datetime] = None
     # The poster_id property

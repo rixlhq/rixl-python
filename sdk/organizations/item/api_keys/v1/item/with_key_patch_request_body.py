@@ -17,6 +17,8 @@ class WithKey_PatchRequestBody(Parsable):
     policy_ids: Optional[list[str]] = None
     # The replace_policies property
     replace_policies: Optional[bool] = None
+    # Stop accepting the previous secret now instead of at its overlap deadline. No-op when no overlap is active.
+    retire_previous_secret: Optional[bool] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> WithKey_PatchRequestBody:
@@ -43,6 +45,7 @@ class WithKey_PatchRequestBody(Parsable):
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "policy_ids": lambda n : setattr(self, 'policy_ids', n.get_collection_of_primitive_values(str)),
             "replace_policies": lambda n : setattr(self, 'replace_policies', n.get_bool_value()),
+            "retire_previous_secret": lambda n : setattr(self, 'retire_previous_secret', n.get_bool_value()),
         }
         return fields
     
@@ -58,5 +61,6 @@ class WithKey_PatchRequestBody(Parsable):
         writer.write_str_value("name", self.name)
         writer.write_collection_of_primitive_values("policy_ids", self.policy_ids)
         writer.write_bool_value("replace_policies", self.replace_policies)
+        writer.write_bool_value("retire_previous_secret", self.retire_previous_secret)
     
 

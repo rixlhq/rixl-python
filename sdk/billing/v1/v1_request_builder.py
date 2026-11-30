@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     from .checkout.checkout_request_builder import CheckoutRequestBuilder
     from .config.config_request_builder import ConfigRequestBuilder
     from .contact_sales.contact_sales_request_builder import ContactSalesRequestBuilder
+    from .entitlements.entitlements_request_builder import EntitlementsRequestBuilder
     from .invoices.invoices_request_builder import InvoicesRequestBuilder
     from .payment_methods.payment_methods_request_builder import PaymentMethodsRequestBuilder
     from .plans.plans_request_builder import PlansRequestBuilder
@@ -76,6 +77,15 @@ class V1RequestBuilder(BaseRequestBuilder):
         from .contact_sales.contact_sales_request_builder import ContactSalesRequestBuilder
 
         return ContactSalesRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def entitlements(self) -> EntitlementsRequestBuilder:
+        """
+        The entitlements property
+        """
+        from .entitlements.entitlements_request_builder import EntitlementsRequestBuilder
+
+        return EntitlementsRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def invoices(self) -> InvoicesRequestBuilder:
