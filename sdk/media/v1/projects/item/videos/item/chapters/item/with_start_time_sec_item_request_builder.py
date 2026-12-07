@@ -28,9 +28,9 @@ class WithStart_time_secItemRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/media/v1/projects/{project_id}/videos/{video_id}/chapters/{start_time_sec}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/media/v1/projects/{project_id}/videos/{video_id}/chapters/{start_time_sec}{?expected_revision*}", path_parameters)
     
-    async def delete(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[VideoChapters]:
+    async def delete(self,request_configuration: Optional[RequestConfiguration[WithStart_time_secItemRequestBuilderDeleteQueryParameters]] = None) -> Optional[VideoChapters]:
         """
         DeleteVideoChapter
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
@@ -50,7 +50,7 @@ class WithStart_time_secItemRequestBuilder(BaseRequestBuilder):
 
         return await self.request_adapter.send_async(request_info, VideoChapters, error_mapping)
     
-    def to_delete_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
+    def to_delete_request_information(self,request_configuration: Optional[RequestConfiguration[WithStart_time_secItemRequestBuilderDeleteQueryParameters]] = None) -> RequestInformation:
         """
         DeleteVideoChapter
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
@@ -72,7 +72,16 @@ class WithStart_time_secItemRequestBuilder(BaseRequestBuilder):
         return WithStart_time_secItemRequestBuilder(self.request_adapter, raw_url)
     
     @dataclass
-    class WithStart_time_secItemRequestBuilderDeleteRequestConfiguration(RequestConfiguration[QueryParameters]):
+    class WithStart_time_secItemRequestBuilderDeleteQueryParameters():
+        """
+        DeleteVideoChapter
+        """
+        # Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.
+        expected_revision: Optional[str] = None
+
+    
+    @dataclass
+    class WithStart_time_secItemRequestBuilderDeleteRequestConfiguration(RequestConfiguration[WithStart_time_secItemRequestBuilderDeleteQueryParameters]):
         """
         Configuration for the request such as headers, query parameters, and middleware options.
         """

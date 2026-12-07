@@ -30,7 +30,7 @@ class ChaptersRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/media/v1/projects/{project_id}/videos/{video_id}/chapters{?chapters%2Estart_time_sec*,chapters%2Etitle*}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/media/v1/projects/{project_id}/videos/{video_id}/chapters{?chapters%2Estart_time_sec*,chapters%2Etitle*,expected_revision*}", path_parameters)
     
     def by_start_time_sec(self,start_time_sec: str) -> WithStart_time_secItemRequestBuilder:
         """
@@ -173,11 +173,16 @@ class ChaptersRequestBuilder(BaseRequestBuilder):
                 return "chapters%2Estart_time_sec"
             if original_name == "chapters_title":
                 return "chapters%2Etitle"
+            if original_name == "expected_revision":
+                return "expected_revision"
             return original_name
         
         chapters_start_time_sec: Optional[float] = None
 
         chapters_title: Optional[str] = None
+
+        # Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.
+        expected_revision: Optional[str] = None
 
     
     @dataclass

@@ -11,6 +11,8 @@ if TYPE_CHECKING:
 class ChaptersPutRequestBody(Parsable):
     # The chapters property
     chapters: Optional[list[Chapter]] = None
+    # Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.
+    expected_revision: Optional[str] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> ChaptersPutRequestBody:
@@ -34,6 +36,7 @@ class ChaptersPutRequestBody(Parsable):
 
         fields: dict[str, Callable[[Any], None]] = {
             "chapters": lambda n : setattr(self, 'chapters', n.get_collection_of_object_values(Chapter)),
+            "expected_revision": lambda n : setattr(self, 'expected_revision', n.get_str_value()),
         }
         return fields
     
@@ -46,5 +49,6 @@ class ChaptersPutRequestBody(Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_collection_of_object_values("chapters", self.chapters)
+        writer.write_str_value("expected_revision", self.expected_revision)
     
 

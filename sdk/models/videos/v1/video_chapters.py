@@ -11,6 +11,8 @@ if TYPE_CHECKING:
 class VideoChapters(Parsable):
     # The chapters property
     chapters: Optional[list[Chapter]] = None
+    # Revision of the chapter list. Send it back as expected_revision on the next edit to reject the edit if someone else changed the chapters first.
+    revision: Optional[str] = None
     # The video_id property
     video_id: Optional[str] = None
     
@@ -36,6 +38,7 @@ class VideoChapters(Parsable):
 
         fields: dict[str, Callable[[Any], None]] = {
             "chapters": lambda n : setattr(self, 'chapters', n.get_collection_of_object_values(Chapter)),
+            "revision": lambda n : setattr(self, 'revision', n.get_str_value()),
             "video_id": lambda n : setattr(self, 'video_id', n.get_str_value()),
         }
         return fields
@@ -49,6 +52,7 @@ class VideoChapters(Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_collection_of_object_values("chapters", self.chapters)
+        writer.write_str_value("revision", self.revision)
         writer.write_str_value("video_id", self.video_id)
     
 
