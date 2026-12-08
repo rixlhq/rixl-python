@@ -10,6 +10,8 @@ class Topic(Parsable):
     category_id: Optional[str] = None
     # The description property
     description: Optional[str] = None
+    # The essential property
+    essential: Optional[bool] = None
     # The id property
     id: Optional[str] = None
     # The name property
@@ -40,6 +42,7 @@ class Topic(Parsable):
         fields: dict[str, Callable[[Any], None]] = {
             "category_id": lambda n : setattr(self, 'category_id', n.get_str_value()),
             "description": lambda n : setattr(self, 'description', n.get_str_value()),
+            "essential": lambda n : setattr(self, 'essential', n.get_bool_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "resolution_url": lambda n : setattr(self, 'resolution_url', n.get_str_value()),
@@ -58,6 +61,7 @@ class Topic(Parsable):
             raise TypeError("writer cannot be null.")
         writer.write_str_value("category_id", self.category_id)
         writer.write_str_value("description", self.description)
+        writer.write_bool_value("essential", self.essential)
         writer.write_str_value("id", self.id)
         writer.write_str_value("name", self.name)
         writer.write_str_value("resolution_url", self.resolution_url)
