@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from .......models.error import Error
     from .......models.project.v1.project import Project
     from .custom_domain_put_request_body import CustomDomainPutRequestBody
+    from .verify.verify_request_builder import VerifyRequestBuilder
 
 class CustomDomainRequestBuilder(BaseRequestBuilder):
     """
@@ -109,6 +110,15 @@ class CustomDomainRequestBuilder(BaseRequestBuilder):
         if raw_url is None:
             raise TypeError("raw_url cannot be null.")
         return CustomDomainRequestBuilder(self.request_adapter, raw_url)
+    
+    @property
+    def verify(self) -> VerifyRequestBuilder:
+        """
+        The verify property
+        """
+        from .verify.verify_request_builder import VerifyRequestBuilder
+
+        return VerifyRequestBuilder(self.request_adapter, self.path_parameters)
     
     @dataclass
     class CustomDomainRequestBuilderDeleteRequestConfiguration(RequestConfiguration[QueryParameters]):

@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from .......models.google.protobuf.empty import Empty
     from .audio_tracks.audio_tracks_request_builder import AudioTracksRequestBuilder
     from .chapters.chapters_request_builder import ChaptersRequestBuilder
+    from .poster.poster_request_builder import PosterRequestBuilder
     from .subtitles.subtitles_request_builder import SubtitlesRequestBuilder
     from .upload.upload_request_builder import UploadRequestBuilder
     from .visibility.visibility_request_builder import VisibilityRequestBuilder
@@ -93,6 +94,15 @@ class WithVideo_ItemRequestBuilder(BaseRequestBuilder):
         from .chapters.chapters_request_builder import ChaptersRequestBuilder
 
         return ChaptersRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def poster(self) -> PosterRequestBuilder:
+        """
+        The poster property
+        """
+        from .poster.poster_request_builder import PosterRequestBuilder
+
+        return PosterRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def subtitles(self) -> SubtitlesRequestBuilder:

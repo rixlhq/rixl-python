@@ -7,6 +7,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
     from .images.images_request_builder import ImagesRequestBuilder
+    from .uploads.uploads_request_builder import UploadsRequestBuilder
     from .videos.videos_request_builder import VideosRequestBuilder
 
 class WithProject_ItemRequestBuilder(BaseRequestBuilder):
@@ -30,6 +31,15 @@ class WithProject_ItemRequestBuilder(BaseRequestBuilder):
         from .images.images_request_builder import ImagesRequestBuilder
 
         return ImagesRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def uploads(self) -> UploadsRequestBuilder:
+        """
+        The uploads property
+        """
+        from .uploads.uploads_request_builder import UploadsRequestBuilder
+
+        return UploadsRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def videos(self) -> VideosRequestBuilder:

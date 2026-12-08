@@ -20,6 +20,10 @@ class UploadPostRequestBody(Parsable):
     file_name: Optional[str] = None
     # The org_id property
     org_id: Optional[str] = None
+    # Exact byte size of the poster image. When set, the poster upload URL only accepts a body of this length. Posters are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT.
+    poster_size: Optional[str] = None
+    # Exact byte size of the video. When set, the upload URL only accepts a body of this length. Videos are limited to 5,000,000,000 bytes; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
+    size: Optional[str] = None
     # The video_quality property
     video_quality: Optional[VideoQuality] = None
     
@@ -51,6 +55,8 @@ class UploadPostRequestBody(Parsable):
             "description": lambda n : setattr(self, 'description', n.get_str_value()),
             "file_name": lambda n : setattr(self, 'file_name', n.get_str_value()),
             "org_id": lambda n : setattr(self, 'org_id', n.get_str_value()),
+            "poster_size": lambda n : setattr(self, 'poster_size', n.get_str_value()),
+            "size": lambda n : setattr(self, 'size', n.get_str_value()),
             "video_quality": lambda n : setattr(self, 'video_quality', n.get_enum_value(VideoQuality)),
         }
         return fields
@@ -68,6 +74,8 @@ class UploadPostRequestBody(Parsable):
         writer.write_str_value("description", self.description)
         writer.write_str_value("file_name", self.file_name)
         writer.write_str_value("org_id", self.org_id)
+        writer.write_str_value("poster_size", self.poster_size)
+        writer.write_str_value("size", self.size)
         writer.write_enum_value("video_quality", self.video_quality)
     
 

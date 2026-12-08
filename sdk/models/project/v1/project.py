@@ -7,6 +7,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
     from ...common.v1.video_quality import VideoQuality
+    from .custom_domain_status import CustomDomainStatus
 
 @dataclass
 class Project(Parsable):
@@ -14,6 +15,8 @@ class Project(Parsable):
     created_at: Optional[datetime.datetime] = None
     # The custom_domain property
     custom_domain: Optional[str] = None
+    # Ownership and activation state of custom_domain; unset when no domain is configured.
+    custom_domain_status: Optional[CustomDomainStatus] = None
     # The id property
     id: Optional[str] = None
     # The name property
@@ -44,12 +47,15 @@ class Project(Parsable):
         Returns: dict[str, Callable[[ParseNode], None]]
         """
         from ...common.v1.video_quality import VideoQuality
+        from .custom_domain_status import CustomDomainStatus
 
         from ...common.v1.video_quality import VideoQuality
+        from .custom_domain_status import CustomDomainStatus
 
         fields: dict[str, Callable[[Any], None]] = {
             "created_at": lambda n : setattr(self, 'created_at', n.get_datetime_value()),
             "custom_domain": lambda n : setattr(self, 'custom_domain', n.get_str_value()),
+            "custom_domain_status": lambda n : setattr(self, 'custom_domain_status', n.get_object_value(CustomDomainStatus)),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "org_id": lambda n : setattr(self, 'org_id', n.get_str_value()),
@@ -69,6 +75,7 @@ class Project(Parsable):
             raise TypeError("writer cannot be null.")
         writer.write_datetime_value("created_at", self.created_at)
         writer.write_str_value("custom_domain", self.custom_domain)
+        writer.write_object_value("custom_domain_status", self.custom_domain_status)
         writer.write_str_value("id", self.id)
         writer.write_str_value("name", self.name)
         writer.write_str_value("org_id", self.org_id)

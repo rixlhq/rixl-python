@@ -10,6 +10,8 @@ class UploadPostRequestBody(Parsable):
     name: Optional[str] = None
     # The org_id property
     org_id: Optional[str] = None
+    # Exact byte size of the image. When set, the upload URL only accepts a body of this length. Images are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
+    size: Optional[str] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> UploadPostRequestBody:
@@ -30,6 +32,7 @@ class UploadPostRequestBody(Parsable):
         fields: dict[str, Callable[[Any], None]] = {
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "org_id": lambda n : setattr(self, 'org_id', n.get_str_value()),
+            "size": lambda n : setattr(self, 'size', n.get_str_value()),
         }
         return fields
     
@@ -43,5 +46,6 @@ class UploadPostRequestBody(Parsable):
             raise TypeError("writer cannot be null.")
         writer.write_str_value("name", self.name)
         writer.write_str_value("org_id", self.org_id)
+        writer.write_str_value("size", self.size)
     
 

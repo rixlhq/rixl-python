@@ -1,0 +1,7 @@
+from enum import Enum
+
+class UploadKind(str, Enum):
+    UPLOAD_KIND_UNSPECIFIED = "UPLOAD_KIND_UNSPECIFIED",
+    UPLOAD_KIND_VIDEO = "UPLOAD_KIND_VIDEO",
+    UPLOAD_KIND_IMAGE = "UPLOAD_KIND_IMAGE",
+
