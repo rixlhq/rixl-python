@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from .storage_usage.storage_usage_request_builder import StorageUsageRequestBuilder
     from .subscription.subscription_request_builder import SubscriptionRequestBuilder
     from .tax.tax_request_builder import TaxRequestBuilder
+    from .usage_status.usage_status_request_builder import UsageStatusRequestBuilder
 
 class V1RequestBuilder(BaseRequestBuilder):
     """
@@ -149,5 +150,14 @@ class V1RequestBuilder(BaseRequestBuilder):
         from .tax.tax_request_builder import TaxRequestBuilder
 
         return TaxRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def usage_status(self) -> UsageStatusRequestBuilder:
+        """
+        The usageStatus property
+        """
+        from .usage_status.usage_status_request_builder import UsageStatusRequestBuilder
+
+        return UsageStatusRequestBuilder(self.request_adapter, self.path_parameters)
     
 
