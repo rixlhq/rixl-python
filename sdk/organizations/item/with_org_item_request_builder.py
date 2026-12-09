@@ -6,6 +6,7 @@ from kiota_abstractions.request_adapter import RequestAdapter
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
+    from .activity.activity_request_builder import ActivityRequestBuilder
     from .api_keys.api_keys_request_builder import ApiKeysRequestBuilder
     from .projects.projects_request_builder import ProjectsRequestBuilder
 
@@ -21,6 +22,15 @@ class WithOrg_ItemRequestBuilder(BaseRequestBuilder):
         Returns: None
         """
         super().__init__(request_adapter, "{+baseurl}/organizations/{org_id}", path_parameters)
+    
+    @property
+    def activity(self) -> ActivityRequestBuilder:
+        """
+        The activity property
+        """
+        from .activity.activity_request_builder import ActivityRequestBuilder
+
+        return ActivityRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def api_keys(self) -> ApiKeysRequestBuilder:
