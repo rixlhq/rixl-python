@@ -34,7 +34,7 @@ class RotateRequestBuilder(BaseRequestBuilder):
     async def post(self,body: RotatePostRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[RotateApiKeyResponse]:
         """
         RotateApiKey
-        param body: An empty body replaces the secret immediately and every earlier secret stops working. overlap_seconds stages the rotation instead: the current secret keeps working until the deadline, and staging again while an overlap is active fails. replace_pending reissues the new secret during an active overlap without moving or extending the previous secret's deadline.rotate_api_key.single_mode // overlap_seconds and replace_pending are mutually exclusive
+        param body: An empty body replaces the secret immediately and every earlier secret stops working. overlap_seconds stages the rotation instead: the current secret keeps working until the deadline, and staging again while an overlap is active fails. replace_pending reissues the new secret during an active overlap without moving or extending the previous secret's deadline.overlap_seconds and replace_pending are mutually exclusive
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[RotateApiKeyResponse]
         """
@@ -57,7 +57,7 @@ class RotateRequestBuilder(BaseRequestBuilder):
     def to_post_request_information(self,body: RotatePostRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
         RotateApiKey
-        param body: An empty body replaces the secret immediately and every earlier secret stops working. overlap_seconds stages the rotation instead: the current secret keeps working until the deadline, and staging again while an overlap is active fails. replace_pending reissues the new secret during an active overlap without moving or extending the previous secret's deadline.rotate_api_key.single_mode // overlap_seconds and replace_pending are mutually exclusive
+        param body: An empty body replaces the secret immediately and every earlier secret stops working. overlap_seconds stages the rotation instead: the current secret keeps working until the deadline, and staging again while an overlap is active fails. replace_pending reissues the new secret during an active overlap without moving or extending the previous secret's deadline.overlap_seconds and replace_pending are mutually exclusive
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
