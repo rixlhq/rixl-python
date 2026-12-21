@@ -14,6 +14,8 @@ class AudioTrack(Parsable):
     label: Optional[str] = None
     # The language_code property
     language_code: Optional[str] = None
+    # The video's own audio, which cannot be deleted.
+    original: Optional[bool] = None
     # The video_id property
     video_id: Optional[str] = None
     
@@ -38,6 +40,7 @@ class AudioTrack(Parsable):
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "label": lambda n : setattr(self, 'label', n.get_str_value()),
             "language_code": lambda n : setattr(self, 'language_code', n.get_str_value()),
+            "original": lambda n : setattr(self, 'original', n.get_bool_value()),
             "video_id": lambda n : setattr(self, 'video_id', n.get_str_value()),
         }
         return fields
@@ -54,6 +57,7 @@ class AudioTrack(Parsable):
         writer.write_str_value("id", self.id)
         writer.write_str_value("label", self.label)
         writer.write_str_value("language_code", self.language_code)
+        writer.write_bool_value("original", self.original)
         writer.write_str_value("video_id", self.video_id)
     
 
