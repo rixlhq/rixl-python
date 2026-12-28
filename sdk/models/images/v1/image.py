@@ -7,11 +7,14 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 if TYPE_CHECKING:
     from ...common.v1.file import File
     from ...common.v1.visibility import Visibility
+    from .image_delivery import ImageDelivery
 
 @dataclass
 class Image(Parsable):
     # The attached_to_video property
     attached_to_video: Optional[bool] = None
+    # Responsive candidates, empty until the image is ready.
+    delivery: Optional[ImageDelivery] = None
     # The file property
     file: Optional[File] = None
     # The height property
@@ -43,12 +46,15 @@ class Image(Parsable):
         """
         from ...common.v1.file import File
         from ...common.v1.visibility import Visibility
+        from .image_delivery import ImageDelivery
 
         from ...common.v1.file import File
         from ...common.v1.visibility import Visibility
+        from .image_delivery import ImageDelivery
 
         fields: dict[str, Callable[[Any], None]] = {
             "attached_to_video": lambda n : setattr(self, 'attached_to_video', n.get_bool_value()),
+            "delivery": lambda n : setattr(self, 'delivery', n.get_object_value(ImageDelivery)),
             "file": lambda n : setattr(self, 'file', n.get_object_value(File)),
             "height": lambda n : setattr(self, 'height', n.get_int_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
@@ -67,6 +73,7 @@ class Image(Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_bool_value("attached_to_video", self.attached_to_video)
+        writer.write_object_value("delivery", self.delivery)
         writer.write_object_value("file", self.file)
         writer.write_int_value("height", self.height)
         writer.write_str_value("id", self.id)
