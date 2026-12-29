@@ -25,7 +25,8 @@ Requires the [Kiota CLI](https://learn.microsoft.com/openapi/kiota/install).
 
 It fetches `rixlhq/openapi` from GitHub and regenerates `sdk/` with
 `--clean-output`, so anything you left in that tree is deleted. The client class
-is `RixlClient` and the generated namespace is `rixl_sdk`.
+is `RixlClient` and the generated namespace is `rixl_sdk`. `setup.py` installs `sdk/`
+under that name, so new packages are picked up without a packaging change.
 
 After regenerating:
 
@@ -41,18 +42,6 @@ After regenerating:
 These are open issues, not settled behaviour. Anyone touching packaging should
 start here.
 
-- **`sdk/rixl_client.py` cannot be imported flat.** It uses relative imports
-  (`from .media.media_request_builder import …`), but `pyproject.toml` declares
-  `py-modules = ["rixl_client"]` with `package-dir = {"" = "sdk"}`, which installs
-  it as a top-level module. Importing it then fails with "attempted relative
-  import with no known parent package". The generated tree only works when it is
-  imported as a package, and `gen.sh` names that package `rixl_sdk`. Packaging needs
-  to place the output under a real `rixl_sdk/` package with an `__init__.py`.
-- **`packages.find.include` does not match the tree.** It lists
-  `["feeds*", "images*", "videos*", "models*"]`. There are no top-level `images`
-  or `videos` packages, and `media`, `posts`, `platform`, `auth`, `analytics`,
-  `billing`, `organizations` and `internal` are all excluded, so a built wheel
-  is missing most of the SDK.
 - **List responses have no `total`.** `ListImagesResponse`, `ListVideosResponse`
   and `ListPostsResponse` carry `limit` and `offset` but no total count, although
   the API returns one and other SDKs expose it. It is dropped somewhere between
