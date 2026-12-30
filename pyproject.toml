@@ -19,11 +19,3 @@ Homepage = "https://rixl.com"
 Documentation = "https://developers.rixl.com"
 Repository = "https://github.com/rixlhq/rixl-python"
 Issues = "https://github.com/rixlhq/rixl-python/issues"
-
-[tool.setuptools]
-package-dir = {"" = "sdk"}
-py-modules = ["rixl_client"]
-
-[tool.setuptools.packages.find]
-where = ["sdk"]
-include = ["feeds*", "images*", "videos*", "models*"]
