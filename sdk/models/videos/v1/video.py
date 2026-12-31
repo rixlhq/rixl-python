@@ -29,6 +29,12 @@ class Video(Parsable):
     height: Optional[int] = None
     # The id property
     id: Optional[str] = None
+    # width, height and codec describe the uploaded file; the output fields describe the best processed quality, set once it is ready.
+    output_codec: Optional[str] = None
+    # The output_height property
+    output_height: Optional[int] = None
+    # The output_width property
+    output_width: Optional[int] = None
     # The poster property
     poster: Optional[Image] = None
     # The visibility property
@@ -70,6 +76,9 @@ class Video(Parsable):
             "hdr": lambda n : setattr(self, 'hdr', n.get_bool_value()),
             "height": lambda n : setattr(self, 'height', n.get_int_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
+            "output_codec": lambda n : setattr(self, 'output_codec', n.get_str_value()),
+            "output_height": lambda n : setattr(self, 'output_height', n.get_int_value()),
+            "output_width": lambda n : setattr(self, 'output_width', n.get_int_value()),
             "poster": lambda n : setattr(self, 'poster', n.get_object_value(Image)),
             "visibility": lambda n : setattr(self, 'visibility', n.get_enum_value(Visibility)),
             "width": lambda n : setattr(self, 'width', n.get_int_value()),
@@ -93,6 +102,9 @@ class Video(Parsable):
         writer.write_bool_value("hdr", self.hdr)
         writer.write_int_value("height", self.height)
         writer.write_str_value("id", self.id)
+        writer.write_str_value("output_codec", self.output_codec)
+        writer.write_int_value("output_height", self.output_height)
+        writer.write_int_value("output_width", self.output_width)
         writer.write_object_value("poster", self.poster)
         writer.write_enum_value("visibility", self.visibility)
         writer.write_int_value("width", self.width)
