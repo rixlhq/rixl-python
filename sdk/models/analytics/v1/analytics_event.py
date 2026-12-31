@@ -4,7 +4,6 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from kiota_abstractions.serialization import Parsable, ParseNode, SerializationWriter
 from typing import Any, Optional, TYPE_CHECKING, Union
-from uuid import UUID
 
 if TYPE_CHECKING:
     from .content_view_event import ContentViewEvent
@@ -25,7 +24,7 @@ class AnalyticsEvent(Parsable):
     # The error property
     error: Optional[ErrorEvent] = None
     # Client-generated UUID that identifies this event across retries. Generate it once when the event is created and reuse it on every attempt. Must be unique within a batch.
-    event_id: Optional[UUID] = None
+    event_id: Optional[str] = None
     # The interaction property
     interaction: Optional[InteractionEvent] = None
     # The session_start property
@@ -65,7 +64,7 @@ class AnalyticsEvent(Parsable):
             "content_view": lambda n : setattr(self, 'content_view', n.get_object_value(ContentViewEvent)),
             "engagement": lambda n : setattr(self, 'engagement', n.get_object_value(EngagementEvent)),
             "error": lambda n : setattr(self, 'error', n.get_object_value(ErrorEvent)),
-            "event_id": lambda n : setattr(self, 'event_id', n.get_uuid_value()),
+            "event_id": lambda n : setattr(self, 'event_id', n.get_str_value()),
             "interaction": lambda n : setattr(self, 'interaction', n.get_object_value(InteractionEvent)),
             "session_start": lambda n : setattr(self, 'session_start', n.get_object_value(SessionStartEvent)),
             "timestamp": lambda n : setattr(self, 'timestamp', n.get_datetime_value()),
@@ -83,7 +82,7 @@ class AnalyticsEvent(Parsable):
         writer.write_object_value("content_view", self.content_view)
         writer.write_object_value("engagement", self.engagement)
         writer.write_object_value("error", self.error)
-        writer.write_uuid_value("event_id", self.event_id)
+        writer.write_str_value("event_id", self.event_id)
         writer.write_object_value("interaction", self.interaction)
         writer.write_object_value("session_start", self.session_start)
         writer.write_datetime_value("timestamp", self.timestamp)
